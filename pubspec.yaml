@@ -1,0 +1,70 @@
+name: billmaster_pro
+description: "BILLMASTER PRO — Enterprise Offline-First Billing & Subscription Management System (BDT)"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+
+  # Offline-First Local Database (SQLite via Drift)
+  drift: ^2.26.1
+  sqlite3: ^2.7.5
+  sqlite3_flutter_libs: ^0.5.32
+  path_provider: ^2.1.5
+  path: ^1.9.1
+
+  # Cloud Backend (Supabase PostgreSQL, Auth, Storage)
+  supabase_flutter: ^2.8.4
+
+  # Push & Local Notifications (FCM + Local)
+  firebase_core: ^3.12.1
+  firebase_messaging: ^15.2.4
+  flutter_local_notifications: ^18.0.1
+
+  # Routing
+  go_router: ^14.8.1
+
+  # Charts & Analytics
+  fl_chart: ^0.70.2
+
+  # PDF Receipts & Excel Report Exports
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  excel: ^4.0.6
+  share_plus: ^10.1.4
+  file_picker: ^9.0.2
+
+  # Security, Encryption & Integrity (AES-256-GCM + SHA-256 + Secure Storage)
+  cryptography: ^2.7.0
+  crypto: ^3.0.6
+  flutter_secure_storage: ^9.2.4
+
+  # Utilities, IDs, Timezone (Asia/Dhaka) & Connectivity
+  uuid: ^4.5.1
+  intl: ^0.20.2
+  timezone: ^0.10.0
+  connectivity_plus: ^6.1.3
+  collection: ^1.19.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  drift_dev: ^2.26.1
+  build_runner: ^2.4.15
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
