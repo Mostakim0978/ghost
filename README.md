@@ -1,8 +1,8 @@
-# BILLMASTER PRO
+# Ghost
 
 **Enterprise Offline-First Billing & Subscription Management System — BDT (৳)**
 
-BILLMASTER PRO is a production-ready Flutter + Drift + Riverpod + Supabase + FCM billing platform designed for ISPs, broadband/WiFi operators, cable/DTH networks, and recurring-service businesses operating in Bangladesh (`Asia/Dhaka`, BDT `৳`).
+Ghost is a production-ready Flutter + Drift + Riverpod + Supabase + FCM billing platform designed for ISPs, broadband/WiFi operators, cable/DTH networks, and recurring-service businesses operating in Bangladesh (`Asia/Dhaka`, BDT `৳`).
 
 ## Key Capabilities
 - **100% Offline-First with SQLite (Drift)**: Full CRUD, billing generation, payment collection, PDF receipt generation, and financial reporting work without internet. Every write atomically updates local SQLite (WAL mode), logs an immutable audit entry, and enqueues an idempotent sync outbox operation.
@@ -30,3 +30,7 @@ See:
 - [Dependency List](docs/DEPENDENCIES.md)
 - [Changelog](CHANGELOG.md)
 - [Implementation Checklist](CHECKLIST.md)
+
+
+---
+© 2026 Mostakim. All Rights Reserved.

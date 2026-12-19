@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Mostakim. All Rights Reserved. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghost — Enterprise Offline-First Billing Platform for BDT</title>
+  <meta
+    name="description"
+    content="Ghost by Mostakim is an enterprise offline-first billing, subscription, payment collection, and financial reporting platform built for BDT (৳) operations on Android and iOS."
+  />
+  <meta
+    name="keywords"
+    content="Ghost billing app, offline billing Bangladesh, BDT invoice app, ISP billing software, WiFi Dish billing, Mostakim"
+  />
+  <meta name="author" content="Mostakim" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#090d16" />
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ghost — Enterprise Offline-First Billing Platform" />
+  <meta
+    property="og:description"
+    content="Automated monthly billing, integer-paisa BDT accuracy, append-only payment ledgers, 7-view due tracking, and AES-256-GCM encrypted backups. Owned by Mostakim."
+  />
+  <meta property="og:image" content="./assets/ghost-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ghost — Enterprise Offline-First Billing Platform" />
+  <meta
+    name="twitter:description"
+    content="Reliable offline-first billing for ISPs, broadband, cable/DTH, and subscription teams across Bangladesh."
+  />
+
+  <link rel="icon" type="image/jpeg" href="./assets/ghost-emblem.jpg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Ghost",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "FinanceApplication",
+      "softwareVersion": "1.0.0",
+      "author": {
+        "@type": "Person",
+        "name": "Mostakim"
+      },
+      "copyrightHolder": {
+        "@type": "Person",
+        "name": "Mostakim"
+      },
+      "copyrightYear": 2026,
+      "description": "Enterprise offline-first billing, subscription management, payment collection, and financial reporting platform for BDT operations."
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="#home" id="nav-brand-link" aria-label="Ghost Home">
+        <img src="./assets/ghost-emblem.jpg" alt="Ghost Brand Emblem" class="brand-mark" width="38" height="38" />
+        <span>Ghost</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-navigation">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#download">Download</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html">Terms</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="#download" id="nav-download-cta">Download Ghost</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME / HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">BDT (৳) • Asia/Dhaka • Offline-First Architecture</span>
+          <h1>Precision billing built to run offline and sync with confidence.</h1>
+          <p class="hero-lead">
+            Ghost is a production-grade billing, subscription, and collection platform engineered for ISPs, broadband networks, cable/DTH operators, and recurring-service teams. Every transaction is stored in exact integer paisa, protected by server-side Row Level Security, and synced safely across field collectors.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#download" id="hero-download-apk-cta">Download Android APK</a>
+            <a class="btn btn-secondary" href="#features" id="hero-explore-features-cta">Explore Capabilities</a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Platform Guarantees">
+            <div>
+              <div class="metric-value">100%</div>
+              <div class="metric-label">Offline SQLite Continuity</div>
+            </div>
+            <div>
+              <div class="metric-value">23 Tables</div>
+              <div class="metric-label">PostgreSQL + RLS Isolation</div>
+            </div>
+            <div>
+              <div class="metric-value">AES-256</div>
+              <div class="metric-label">GCM Encrypted Backups</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img
+              src="./assets/ghost-hero.jpg"
+              alt="Ghost mobile billing dashboard displaying BDT revenue charts and paid invoices"
+              width="960"
+              height="540"
+            />
+            <div class="hero-caption">
+              <span>Ghost v1.0.0 — Mobile Billing Console</span>
+              <span>BDT (৳) • EN / বাংলা</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Core Capabilities</span>
+          <h2>Everything your billing operation needs — with zero shortcuts.</h2>
+          <p>
+            Designed around accounting integrity first: append-only financial ledgers, multi-collector offline merge safety, and real-time visibility from field cash to net profit.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-index">01 / BILLING ENGINE</div>
+            <h3>Automatic Monthly Invoicing</h3>
+            <p>
+              Generates unique invoices across WiFi, Dish/DTH, Internet packages, and unlimited custom services with per-customer pricing, leap-year and month-end clamping in Asia/Dhaka, carry-forward arrears, and duplicate prevention.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">02 / APPEND-ONLY LEDGER</div>
+            <h3>Idempotent Payment Collection</h3>
+            <p>
+              Record full and partial payments via Cash, bKash, Nagad, Rocket, Bank, or Other. Idempotency keys eliminate double-charging, reversals post compensating entries without deleting history, and PDF receipts generate immediately.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">03 / DUE MANAGEMENT</div>
+            <h3>7 Dedicated Collection Views</h3>
+            <p>
+              Act quickly on Today's Due, Tomorrow's Due, Upcoming Due, Overdue Customers, Partial Payments, Old Outstanding Balances, and Paid Customers — complete with instant reminder dispatch and status indicators.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">04 / OFFLINE-FIRST SYNC</div>
+            <h3>Built for Field Reliability</h3>
+            <p>
+              Collectors work without internet using local WAL-mode SQLite. Operations queue persistently with exponential backoff, multi-staff concurrent payment reconciliation, and explicit conflict resolution.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">05 / FINANCIAL REPORTS</div>
+            <h3>9 Reports with PDF &amp; Excel</h3>
+            <p>
+              Separates Collected Cash, Recognized Revenue, Outstanding Balances, and Expenses across Daily, Monthly, Yearly, Customer Due, Service Revenue, Staff Collection, and Payment Method reports.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-index">06 / SECURITY &amp; RBAC</div>
+            <h3>5-Role Governance &amp; Backups</h3>
+            <p>
+              Enforces Owner, Admin, Manager, Collector, and Viewer permissions on both client and PostgreSQL RLS backend. Export PBKDF2 + AES-256-GCM encrypted backups with SHA-256 integrity checks and Owner-only restore.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section section-dark" id="download">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Mobile Distribution</span>
+          <h2>Download Ghost for Android and iOS.</h2>
+          <p>
+            Official builds signed and published directly by Mostakim. Verify every Android APK against its published SHA-256 checksum before installation.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <!-- Android APK Card -->
+          <article class="platform-card" id="android-download-card">
+            <div>
+              <span class="platform-status status-live">Android Production Release</span>
+              <h3>Ghost for Android (APK)</h3>
+              <p>
+                Hardened release compiled with R8 full-mode shrinking, Dart code obfuscation, strict HTTPS-only transport, and full offline SQLite persistence.
+              </p>
+              <ul class="meta-list">
+                <li><strong>Version:</strong> <span id="android-version">v1.0.0</span> (Android 6.0+ / API 23+)</li>
+                <li><strong>Package Size:</strong> <span id="android-size">67.5 MB</span></li>
+                <li><strong>Currency &amp; Languages:</strong> BDT (৳) • English &amp; বাংলা</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="checksum-box" aria-label="Android APK SHA-256 Checksum">
+                <code id="android-sha256">5d82083c5c2645f0132aed821965970efa7beb3d23ebfa8bffbd6c4db6d49f23</code>
+                <button type="button" class="copy-btn" id="copy-sha256-btn">Copy SHA-256</button>
+              </div>
+              <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a
+                  class="btn btn-primary"
+                  id="android-download-btn"
+                  href="./downloads/Ghost-v1.0.0-release.apk"
+                  download
+                >
+                  Download Ghost APK
+                </a>
+                <a class="btn btn-secondary" href="#contact">Request Enterprise AAB</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- iOS App Store Card -->
+          <article class="platform-card" id="ios-download-card">
+            <div>
+              <span class="platform-status status-ios" id="ios-status-badge">TestFlight Beta Ready</span>
+              <h3>Ghost for iOS (App Store)</h3>
+              <p>
+                Built for iPhone and iPad with Apple App Transport Security (HTTPS-only), Keychain session encryption, stripped Swift &amp; Dart symbols, and TestFlight distribution ahead of public App Store availability.
+              </p>
+              <ul class="meta-list">
+                <li><strong>Version:</strong> <span id="ios-version">v1.0.0</span> (iOS 14.0+ / iPadOS)</li>
+                <li><strong>Distribution:</strong> Apple TestFlight &amp; App Store Connect</li>
+                <li><strong>Backend Sync:</strong> Shared Supabase PostgreSQL &amp; Auth</li>
+              </ul>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+              <a class="btn btn-primary" href="#contact" id="ios-waitlist-trigger">
+                Join iOS TestFlight / App Store Alert
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & PRACTICAL SECURITY -->
+    <section class="section section-white" id="about">
+      <div class="container about-grid">
+        <div class="about-body">
+          <span class="eyebrow">About Ghost</span>
+          <h2 style="font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 18px;">
+            Engineered and owned by Mostakim for real-world billing teams.
+          </h2>
+          <p>
+            Ghost was created by Mostakim to eliminate spreadsheets, manual receipt books, and fragile online-only billing apps. Whether your staff is collecting cash door-to-door with weak mobile coverage or reconciling bKash and bank transfers at the office, Ghost keeps every paisa accounted for.
+          </p>
+          <p>
+            Both this public website and the Ghost mobile application connect to the same secure Supabase PostgreSQL backend — using strictly scoped public credentials with zero exposed private keys.
+          </p>
+          <p style="font-weight: 600; color: var(--text-dark);">
+            © 2026 Mostakim. All Rights Reserved.
+          </p>
+        </div>
+
+        <div>
+          <ul class="security-list">
+            <li class="security-item">
+              <h4>Server-Side Authorization (PostgreSQL RLS)</h4>
+              <p>
+                All organization isolation, financial balance updates, and Owner/Admin/Collector role boundaries are enforced on the server via PostgreSQL Row Level Security and transactional RPCs — never solely in client UI code.
+              </p>
+            </li>
+            <li class="security-item">
+              <h4>Hardened Production Binaries</h4>
+              <p>
+                Android releases use R8 full-mode shrinking, Dart symbol obfuscation, debug-log stripping, and HTTPS-only network security config. iOS releases enforce App Transport Security and symbol stripping.
+              </p>
+            </li>
+            <li class="security-item">
+              <h4>Honest Security Architecture</h4>
+              <p>
+                No client-side obfuscation can make any distributed binary mathematically impossible to reverse engineer. Ghost therefore keeps all private secrets, service-role keys, and authoritative financial enforcement strictly on the secure backend.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Contact &amp; Support</span>
+          <h2 style="font-size: clamp(1.75rem, 3vw, 2.35rem); margin-bottom: 14px;">
+            Get in touch with Ghost.
+          </h2>
+          <p style="color: var(--text-dark-muted); margin-bottom: 24px;">
+            Request enterprise multi-organization onboarding, join the iOS App Store / TestFlight release list, or contact Mostakim directly for licensing and support.
+          </p>
+          <ul class="security-list">
+            <li class="security-item">
+              <h4>Official Support &amp; Licensing</h4>
+              <p>Email: <a href="mailto:support@ghostbilling.app" style="color: var(--accent-cyan); font-weight: 600;">support@ghostbilling.app</a></p>
+            </li>
+            <li class="security-item">
+              <h4>Default Billing Operations</h4>
+              <p>Bangladesh (BDT ৳ • Asia/Dhaka Timezone • English &amp; বাংলা)</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-panel">
+          <form id="ghost-contact-form" novalidate>
+            <input type="text" id="website-trap" name="website" class="honeypot" tabindex="-1" autocomplete="off" />
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="contact-name">Full Name *</label>
+                <input id="contact-name" name="full_name" type="text" required placeholder="Your full name" />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">Email Address *</label>
+                <input id="contact-email" name="email" type="email" required placeholder="you@company.com" />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-phone">Phone Number</label>
+                <input id="contact-phone" name="phone" type="tel" placeholder="+880 1XXX-XXXXXX" />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-org">Organization / ISP Name</label>
+                <input id="contact-org" name="organization" type="text" placeholder="Your business name" />
+              </div>
+
+              <div class="form-field form-field-full">
+                <label for="contact-type">Inquiry Type</label>
+                <select id="contact-type" name="inquiry_type">
+                  <option value="contact">General Inquiry</option>
+                  <option value="enterprise">Enterprise Onboarding &amp; Licensing</option>
+                  <option value="ios_waitlist">iOS App Store / TestFlight Notification</option>
+                  <option value="support">Technical Support</option>
+                </select>
+              </div>
+
+              <div class="form-field form-field-full">
+                <label for="contact-message">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="4"
+                  placeholder="Tell us about your billing workflow, customer volume, or questions..."
+                ></textarea>
+              </div>
+
+              <div class="form-field form-field-full">
+                <button type="submit" class="btn btn-dark" id="contact-submit-btn">Send Inquiry</button>
+              </div>
+            </div>
+
+            <div id="contact-form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="#home" style="margin-bottom: 12px;">
+            <img src="./assets/ghost-emblem.jpg" alt="Ghost Emblem" class="brand-mark" width="34" height="34" />
+            <span>Ghost</span>
+          </a>
+          <p style="font-size: 0.9rem; max-width: 320px;">
+            Enterprise offline-first billing, subscription management, and financial reporting software. Exclusively owned by Mostakim.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Product</div>
+          <ul class="footer-list">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#download">Android APK</a></li>
+            <li><a href="#download">iOS App Store</a></li>
+            <li><a href="#about">Security Architecture</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Company</div>
+          <ul class="footer-list">
+            <li><a href="#about">About Mostakim</a></li>
+            <li><a href="#contact">Contact &amp; Support</a></li>
+            <li><a href="#contact">Enterprise Licensing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Legal</div>
+          <ul class="footer-list">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Mostakim. All Rights Reserved.</span>
+        <span>Ghost v1.0.0 • Proprietary Software</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'package:billmaster_pro/core/database/app_database.dart';
 import 'package:billmaster_pro/core/errors/app_exception.dart';
 import 'package:billmaster_pro/core/security/rbac.dart';

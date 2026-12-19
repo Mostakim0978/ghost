@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'dart:convert';
 import 'dart:math';
 
@@ -495,7 +498,7 @@ class AuthRepository {
               organizationId: organizationId,
               userId: userId,
               deviceFingerprint: fp,
-              deviceName: 'BILLMASTER Pro Device',
+              deviceName: 'Ghost Device',
               platform: 'android',
               lastSeenAt: Value(now),
             ),

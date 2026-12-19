@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'package:billmaster_pro/core/l10n/app_localizations.dart';
 import 'package:billmaster_pro/features/billing/presentation/bills_screen.dart';
 import 'package:billmaster_pro/features/customers/presentation/customers_screen.dart';

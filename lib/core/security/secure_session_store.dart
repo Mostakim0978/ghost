@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'package:billmaster_pro/core/utils/id_generator.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 

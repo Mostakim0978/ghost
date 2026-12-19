@@ -1,0 +1,46 @@
+name: Deploy Ghost Public Website (GitHub Pages + Custom Domain)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "website/**"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "ghost-pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inject public Supabase config (anon key ONLY — never service_role)
+        if: secrets.SUPABASE_URL != '' && secrets.SUPABASE_ANON_KEY != ''
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          python3 -c "
+          import os, pathlib
+          p = pathlib.Path('website/config.js')
+          txt = p.read_text()
+          txt = txt.replace('supabaseUrl: \"\"', f'supabaseUrl: \"{os.environ[\"SUPABASE_URL\"]}\"')
+          txt = txt.replace('supabaseAnonKey: \"\"', f'supabaseAnonKey: \"{os.environ[\"SUPABASE_ANON_KEY\"]}\"')
+          p.write_text(txt)
+          "
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "website"
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'dart:io';
 
 import 'package:billmaster_pro/core/database/app_database.dart';
@@ -201,7 +204,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
       final dir = await getApplicationDocumentsDirectory();
       final outPath = p.join(dir.path, artifact.fileName);
       await File(outPath).writeAsBytes(artifact.bytes);
-      await Share.shareXFiles([XFile(outPath)], subject: 'BILLMASTER PRO Encrypted Backup');
+      await Share.shareXFiles([XFile(outPath)], subject: 'Ghost Encrypted Backup');
       if (context.mounted) {
         showAppSnackBar(
           context,

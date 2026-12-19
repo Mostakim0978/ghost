@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'dart:convert';
 import 'dart:math';
 
@@ -188,7 +191,8 @@ class BackupEngine {
     );
 
     final envelope = <String, dynamic>{
-      'app': 'BILLMASTER_PRO',
+      'app': 'GHOST',
+      'owner': 'Mostakim',
       'version': _backupFormatVersion,
       'alg': 'AES-256-GCM',
       'kdf': 'PBKDF2-HMAC-SHA256',
@@ -204,7 +208,7 @@ class BackupEngine {
 
     final envelopeBytes = Uint8List.fromList(utf8.encode(jsonEncode(envelope)));
     final fileName =
-        'billmaster_${org.slug}_${clock.today().isoDate}_${IdGenerator.uuid().substring(0, 6)}.bmpro';
+        'ghost_${org.slug}_${clock.today().isoDate}_${IdGenerator.uuid().substring(0, 6)}.ghost';
     final logId = IdGenerator.uuid();
 
     await db.transaction(() async {
@@ -249,6 +253,7 @@ class BackupEngine {
   }
 
   /// Decrypts and verifies SHA-256 checksum & AES-GCM authentication tag.
+  /// Preserves backward compatibility with pre-rebrand encrypted snapshots.
   Future<BackupVerificationResult> verifyEncryptedBackup({
     required Uint8List encryptedBytes,
     required String passphrase,
@@ -256,7 +261,9 @@ class BackupEngine {
     try {
       final envelope =
           jsonDecode(utf8.decode(encryptedBytes)) as Map<String, dynamic>;
-      if (envelope['app'] != 'BILLMASTER_PRO' || envelope['alg'] != 'AES-256-GCM') {
+      final appTag = envelope['app'];
+      final validApp = appTag == 'GHOST' || appTag == 'BILLMASTER_PRO';
+      if (!validApp || envelope['alg'] != 'AES-256-GCM') {
         throw const BackupIntegrityException('Unrecognized backup file format.');
       }
 

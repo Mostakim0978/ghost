@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'package:billmaster_pro/shared/themes/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 

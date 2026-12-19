@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 sealed class AppException implements Exception {
   const AppException(this.message, {this.code, this.cause});
 

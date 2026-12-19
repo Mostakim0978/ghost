@@ -1,9 +1,13 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+
+import 'package:billmaster_pro/core/branding/app_brand.dart';
 import 'package:billmaster_pro/core/utils/validators.dart';
+import 'package:billmaster_pro/features/splash/presentation/splash_screen.dart';
 import 'package:billmaster_pro/shared/providers/app_providers.dart';
 import 'package:billmaster_pro/shared/themes/app_theme.dart';
 import 'package:billmaster_pro/shared/widgets/common_widgets.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AuthScreen extends ConsumerStatefulWidget {
   const AuthScreen({super.key});
@@ -93,36 +97,23 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                         children: [
                           Row(
                             children: [
-                              Container(
-                                padding: const EdgeInsets.all(12),
-                                decoration: BoxDecoration(
-                                  gradient: const LinearGradient(
-                                    colors: [AppColors.bluePrimary, AppColors.cyanAccent],
-                                  ),
-                                  borderRadius: BorderRadius.circular(14),
-                                ),
-                                child: const Icon(
-                                  Icons.receipt_long_rounded,
-                                  color: Colors.white,
-                                  size: 28,
-                                ),
-                              ),
+                              const GhostLogoMark(size: 52),
                               const SizedBox(width: 14),
                               const Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'BILLMASTER PRO',
+                                      AppBrand.appName,
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 20,
+                                        fontSize: 22,
                                         fontWeight: FontWeight.w800,
-                                        letterSpacing: 0.6,
+                                        letterSpacing: 0.8,
                                       ),
                                     ),
                                     Text(
-                                      'Enterprise Offline-First Billing • BDT (৳)',
+                                      'Offline-First Billing Platform • BDT (৳)',
                                       style: TextStyle(
                                         color: AppColors.darkMutedText,
                                         fontSize: 12,
@@ -252,6 +243,16 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                             style: TextStyle(
                               color: AppColors.darkMutedText,
                               fontSize: 11.5,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          const Text(
+                            AppBrand.copyrightNotice,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: AppColors.darkMutedText,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],

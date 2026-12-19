@@ -1,5 +1,6 @@
+-- Copyright (c) 2026 Mostakim. All Rights Reserved.
 -- ============================================================================
--- BILLMASTER PRO — Migration 0003: Transactional Financial RPCs
+-- Ghost — Migration 0003: Transactional Financial RPCs
 -- Protects invoice balances with row-level locks, idempotency keys,
 -- append-only payment rules, and server-side RBAC checks.
 -- ============================================================================

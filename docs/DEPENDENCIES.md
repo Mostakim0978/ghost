@@ -1,4 +1,4 @@
-# BILLMASTER PRO — Documented Dependency List
+# Ghost — Documented Dependency List
 
 All versions are verified compatible with Flutter 3.50.0 / Dart 3.14.0 (`flutter pub get` & `flutter analyze` clean).
 
@@ -25,3 +25,7 @@ All versions are verified compatible with Flutter 3.50.0 / Dart 3.14.0 (`flutter
 | `connectivity_plus` | `^6.1.3` | Offline/online detection for background cloud sync |
 | `drift_dev` / `build_runner` (dev) | `^2.26.1` / `^2.4.15` | Compile-time Drift SQL code generation |
 | `flutter_lints` (dev) | `^6.0.0` | Strict Dart static analysis rules |
+
+
+---
+© 2026 Mostakim. All Rights Reserved.

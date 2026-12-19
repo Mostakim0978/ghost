@@ -1,5 +1,6 @@
+-- Copyright (c) 2026 Mostakim. All Rights Reserved.
 -- ============================================================================
--- BILLMASTER PRO — Migration 0002: Row Level Security & Backend RBAC Policies
+-- Ghost — Migration 0002: Row Level Security & Backend RBAC Policies
 -- Enforces strict organization isolation and role-based permissions in Postgres.
 -- ============================================================================
 

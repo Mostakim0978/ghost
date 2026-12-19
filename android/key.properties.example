@@ -1,5 +1,6 @@
 # Copy this file to android/key.properties (NEVER commit real key.properties or *.jks)
+# Copyright (c) 2026 Mostakim. All Rights Reserved.
 storePassword=CHANGE_ME_STORE_PASSWORD
 keyPassword=CHANGE_ME_KEY_PASSWORD
-keyAlias=billmaster_release
-storeFile=/absolute/path/to/billmaster-upload-keystore.jks
+keyAlias=ghost_release
+storeFile=/absolute/path/to/ghost-upload-keystore.jks

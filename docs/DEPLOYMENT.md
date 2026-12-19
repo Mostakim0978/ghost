@@ -1,4 +1,4 @@
-# BILLMASTER PRO — Production Deployment Guide
+# Ghost — Production Deployment Guide
 
 ## 1. Android APK & Play Store AAB
 
@@ -42,7 +42,7 @@ Output: `build/app/outputs/bundle/release/app-release.aab`
      --dart-define=SUPABASE_URL=https://<project>.supabase.co \
      --dart-define=SUPABASE_ANON_KEY=<anon_key>
    ```
-   Output: `build/ios/ipa/BILLMASTER_PRO.ipa`
+   Output: `build/ios/ipa/Ghost.ipa`
 
 ### Automated TestFlight Upload (Fastlane)
 ```bash
@@ -56,3 +56,7 @@ bundle exec fastlane beta
 
 ### CI/CD via GitHub Actions
 Configure repository secrets (`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`) and push a tag `v1.0.0` or trigger `.github/workflows/release_builds.yml` manually.
+
+
+---
+© 2026 Mostakim. All Rights Reserved.

@@ -1,4 +1,4 @@
-# BILLMASTER PRO — Local Setup & Supabase Configuration
+# Ghost — Local Setup & Supabase Configuration
 
 ## Prerequisites
 - Flutter SDK `>= 3.27.0` (tested on Flutter 3.50.0 / Dart 3.14.0)
@@ -51,3 +51,7 @@ flutter run \
 flutter analyze
 flutter test -r expanded
 ```
+
+
+---
+© 2026 Mostakim. All Rights Reserved.

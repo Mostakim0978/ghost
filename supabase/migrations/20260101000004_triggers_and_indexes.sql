@@ -1,5 +1,6 @@
+-- Copyright (c) 2026 Mostakim. All Rights Reserved.
 -- ============================================================================
--- BILLMASTER PRO — Migration 0004: Performance Indexes & Immutability Triggers
+-- Ghost — Migration 0004: Performance Indexes & Immutability Triggers
 -- ============================================================================
 
 -- Generic updated_at trigger

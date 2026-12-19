@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 /// Compile-time environment configuration supplied via --dart-define.
 /// NEVER embed or ship SUPABASE_SERVICE_ROLE_KEY in mobile binaries.
 class EnvConfig {

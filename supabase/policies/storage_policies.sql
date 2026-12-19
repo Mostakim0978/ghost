@@ -1,5 +1,6 @@
+-- Copyright (c) 2026 Mostakim. All Rights Reserved.
 -- ============================================================================
--- BILLMASTER PRO — Consolidated Security & Storage Policy Reference
+-- Ghost — Consolidated Security & Storage Policy Reference
 -- Apply Supabase Storage bucket policies for encrypted backups and receipts.
 -- ============================================================================
 

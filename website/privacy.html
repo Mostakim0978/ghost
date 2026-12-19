@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Mostakim. All Rights Reserved. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Ghost</title>
+  <meta name="description" content="Official Privacy Policy for the Ghost billing application and public website, owned by Mostakim." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/jpeg" href="./assets/ghost-emblem.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/ghost-emblem.jpg" alt="Ghost Brand Emblem" class="brand-mark" width="38" height="38" />
+        <span>Ghost</span>
+      </a>
+      <a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a>
+    </div>
+  </header>
+
+  <section class="legal-hero">
+    <div class="container">
+      <span class="eyebrow">Legal Documentation</span>
+      <h1>Privacy Policy</h1>
+      <p style="color: var(--text-light-muted);">Effective Date: December 18, 2026 • Owner: Mostakim</p>
+    </div>
+  </section>
+
+  <main class="legal-content">
+    <div class="container">
+      <article class="legal-article">
+        <h2>1. Introduction</h2>
+        <p>
+          This Privacy Policy explains how <strong>Ghost</strong> (the mobile application, backend cloud services, and official public website), owned and operated by <strong>Mostakim</strong>, collects, processes, stores, and protects information.
+        </p>
+
+        <h2>2. Information Collected</h2>
+        <ul>
+          <li><strong>Account &amp; Organization Information:</strong> Full name, email address, phone number, organization profile, and role assignments.</li>
+          <li><strong>Billing &amp; Operational Records:</strong> Customer directories, subscribed services, invoices, payment records, receipts, expenses, and audit logs entered by authorized organization staff.</li>
+          <li><strong>Device &amp; Notification Metadata:</strong> Device fingerprint, platform type, and optional Firebase Cloud Messaging (FCM) push tokens used to deliver due reminders and manage active sessions.</li>
+          <li><strong>Website Inquiries:</strong> Name, email, phone, organization name, and inquiry details voluntarily submitted via the Ghost public website contact or iOS notification forms.</li>
+        </ul>
+
+        <h2>3. Offline Storage, Cloud Synchronization &amp; Encryption</h2>
+        <p>
+          Ghost operates offline-first using a local SQLite database on your device and synchronizes over HTTPS/TLS with Supabase PostgreSQL when online. Every organization's data is isolated via PostgreSQL Row Level Security (RLS). Passwords are never stored in plaintext (PBKDF2-HMAC-SHA256 salted hashes / Supabase Auth). Exported backups are encrypted with AES-256-GCM and verified with SHA-256 checksums.
+        </p>
+
+        <h2>4. How We Use Information</h2>
+        <ul>
+          <li>Delivering automated billing, invoicing, payment collection, receipt generation, and financial reporting.</li>
+          <li>Enforcing multi-user role permissions and immutable financial audit trails.</li>
+          <li>Providing customer support, security updates, and responding to website inquiries.</li>
+        </ul>
+
+        <h2>5. Data Sharing &amp; Third-Party Processors</h2>
+        <p>
+          Mostakim does not sell or rent customer or billing data to third parties. Data is processed solely by essential infrastructure providers configured for your deployment (such as Supabase for cloud database/authentication/storage and Firebase Cloud Messaging for push alerts).
+        </p>
+
+        <h2>6. Data Retention &amp; Your Rights</h2>
+        <p>
+          Financial records and audit logs are preserved for accounting integrity. Organization Owners may export encrypted backups, archive customers, revoke device sessions, or request account deletion by contacting <a href="mailto:support@ghostbilling.app" style="color: var(--accent-cyan); font-weight: 600;">support@ghostbilling.app</a>.
+        </p>
+
+        <h2>7. Copyright &amp; Contact</h2>
+        <p>© 2026 Mostakim. All Rights Reserved. For privacy inquiries, email <a href="mailto:support@ghostbilling.app" style="color: var(--accent-cyan); font-weight: 600;">support@ghostbilling.app</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span>© 2026 Mostakim. All Rights Reserved.</span>
+      <span><a href="./index.html">Home</a> • <a href="./terms.html">Terms &amp; Conditions</a></span>
+    </div>
+  </footer>
+</body>
+</html>

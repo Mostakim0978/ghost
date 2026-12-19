@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **BILLMASTER PRO** are documented in this file.
+All notable changes to **Ghost** are documented in this file.
 
 ## [1.0.0] - 2026-12-18
 ### Added
@@ -18,3 +18,7 @@ All notable changes to **BILLMASTER PRO** are documented in this file.
 ### Fixed
 - Guarded `_AuthScreenState._submit` with `if (!mounted) return;` before reading Riverpod state after post-auth navigation disposal.
 - Made `EmptyStateView` scrollable to eliminate vertical RenderFlex overflow on compact/landscape viewports.
+
+
+---
+© 2026 Mostakim. All Rights Reserved.

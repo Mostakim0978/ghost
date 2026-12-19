@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'package:billmaster_pro/core/l10n/app_localizations.dart';
 import 'package:billmaster_pro/core/security/rbac.dart';
 import 'package:billmaster_pro/core/utils/validators.dart';

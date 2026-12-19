@@ -1,7 +1,8 @@
+# Copyright (c) 2026 Mostakim. All Rights Reserved.
 default_platform(:ios)
 
 platform :ios do
-  desc "Build signed IPA and upload to Apple TestFlight"
+  desc "Build obfuscated signed Ghost IPA and upload to Apple TestFlight"
   lane :beta do
     setup_ci if ENV["CI"]
     api_key = app_store_connect_api_key(
@@ -11,17 +12,15 @@ platform :ios do
       is_key_content_base64: true
     )
 
-    build_app(
-      workspace: "Runner.xcworkspace",
-      scheme: "Runner",
-      export_method: "app-store",
-      export_options: "ExportOptions.plist",
-      output_directory: "../build/ios/ipa",
-      output_name: "BILLMASTER_PRO.ipa"
+    sh(
+      "cd ../.. && flutter build ipa --release --obfuscate " \
+      "--split-debug-info=build/symbols/ios " \
+      "--export-options-plist=ios/ExportOptions.plist"
     )
 
     upload_to_testflight(
       api_key: api_key,
+      ipa: "../build/ios/ipa/Ghost.ipa",
       skip_waiting_for_build_processing: true
     )
   end

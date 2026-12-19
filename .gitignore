@@ -46,3 +46,15 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Ghost Security & Release Secret Protection (NEVER commit credentials or symbol maps)
+android/key.properties
+*.jks
+*.keystore
+build/symbols/
+.env
+.env.*
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+website/config.local.js
+website/downloads/*.apk

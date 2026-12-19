@@ -1,6 +1,9 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+
+import 'package:billmaster_pro/core/branding/app_brand.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// English and Bengali (বাংলা) localization for BILLMASTER PRO.
+/// English and Bengali (বাংলা) localization for Ghost.
 class AppStrings {
   const AppStrings(this.locale);
   final Locale locale;
@@ -14,8 +17,9 @@ class AppStrings {
 
   String tr(String en, String bn) => isBn ? bn : en;
 
-  // Navigation
-  String get appName => 'BILLMASTER PRO';
+  // Navigation & Brand
+  String get appName => AppBrand.appName;
+  String get copyrightNotice => AppBrand.copyrightNotice;
   String get navDashboard => tr('Dashboard', 'ড্যাশবোর্ড');
   String get navCustomers => tr('Customers', 'গ্রাহক');
   String get navBills => tr('Bills', 'বিল');

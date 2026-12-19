@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -215,7 +218,11 @@ class AppDatabase extends _$AppDatabase {
 LazyDatabase _openDefaultConnection() {
   return LazyDatabase(() async {
     final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'billmaster_pro.sqlite'));
-    return NativeDatabase.createInBackground(file);
+    final ghostFile = File(p.join(dbFolder.path, 'ghost.sqlite'));
+    final legacyFile = File(p.join(dbFolder.path, 'billmaster_pro.sqlite'));
+    // Preserve existing local database on upgraded devices without resetting data.
+    final targetFile =
+        (!ghostFile.existsSync() && legacyFile.existsSync()) ? legacyFile : ghostFile;
+    return NativeDatabase.createInBackground(targetFile);
   });
 }

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'dart:io';
 
 import 'package:billmaster_pro/core/l10n/app_localizations.dart';
@@ -176,7 +179,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                             final dir = await getApplicationDocumentsDirectory();
                             final filePath = p.join(
                               dir.path,
-                              'billmaster_${report.type.name}_${_fromDate.isoDate}.xlsx',
+                              'ghost_${report.type.name}_${_fromDate.isoDate}.xlsx',
                             );
                             await File(filePath).writeAsBytes(bytes);
                             await Share.shareXFiles(

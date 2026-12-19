@@ -1,6 +1,10 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+
+import 'package:billmaster_pro/core/branding/app_brand.dart';
 import 'package:billmaster_pro/core/database/app_database.dart';
 import 'package:billmaster_pro/core/network/connectivity_service.dart';
 import 'package:billmaster_pro/core/security/secure_session_store.dart';
+import 'package:billmaster_pro/features/splash/presentation/splash_screen.dart';
 import 'package:billmaster_pro/main.dart';
 import 'package:billmaster_pro/shared/providers/app_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,8 +12,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('GhostSplashScreen renders Ghost branding and Mostakim copyright', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: GhostSplashScreen()),
+    );
+    expect(find.text(AppBrand.appName), findsOneWidget);
+    expect(find.text(AppBrand.copyrightNotice), findsOneWidget);
+    expect(find.textContaining('BILLMASTER'), findsNothing);
+  });
+
   testWidgets(
-    'BILLMASTER PRO renders AuthScreen and supports full workspace creation & 5-tab navigation',
+    'GhostApp renders AuthScreen with Ghost branding and supports full workspace creation & 5-tab navigation',
     (tester) async {
       final db = AppDatabase.inMemory();
       final connectivity = ControllableNetworkConnectivity(initialOnline: false);
@@ -24,14 +37,16 @@ void main() {
                 SecureSessionStore(InMemorySecretStore()),
               ),
             ],
-            child: const BillmasterProApp(),
+            child: const GhostApp(),
           ),
         );
 
         await tester.pumpAndSettle();
 
-        // AuthScreen rendered
-        expect(find.text('BILLMASTER PRO'), findsOneWidget);
+        // AuthScreen rendered with Ghost branding & Mostakim copyright
+        expect(find.text('Ghost'), findsOneWidget);
+        expect(find.text(AppBrand.copyrightNotice), findsOneWidget);
+        expect(find.textContaining('BILLMASTER'), findsNothing);
         expect(find.text('Create Account & Workspace'), findsOneWidget);
 
         // Fill onboarding form & create real offline organization
@@ -77,9 +92,10 @@ void main() {
         await tester.tap(find.text('More'));
         await tester.pump(const Duration(milliseconds: 300));
         expect(find.text('Financial Reports'), findsOneWidget);
-        await tester.drag(find.text('Financial Reports'), const Offset(0, -600));
+        await tester.drag(find.text('Financial Reports'), const Offset(0, -650));
         await tester.pump(const Duration(milliseconds: 300));
         expect(find.text('Backup & Restore'), findsOneWidget);
+        expect(find.text(AppBrand.copyrightNotice), findsOneWidget);
       } finally {
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump(const Duration(seconds: 1));

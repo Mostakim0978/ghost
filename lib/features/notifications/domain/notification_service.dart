@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'dart:convert';
 
 import 'package:billmaster_pro/core/database/app_database.dart';
@@ -127,9 +130,9 @@ class NotificationService {
     try {
       const details = NotificationDetails(
         android: AndroidNotificationDetails(
-          'billmaster_reminders',
-          'Billing Reminders',
-          channelDescription: 'Due bill reminders and payment alerts',
+          'ghost_reminders',
+          'Ghost Billing Reminders',
+          channelDescription: 'Ghost due bill reminders and payment alerts',
           importance: Importance.high,
           priority: Priority.high,
         ),

@@ -1,0 +1,16 @@
+{
+  "name": "Ghost — Offline-First Billing Platform",
+  "short_name": "Ghost",
+  "description": "Enterprise offline-first billing, subscription management, and financial reporting for BDT operations. © 2026 Mostakim. All Rights Reserved.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "./assets/ghost-emblem.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}

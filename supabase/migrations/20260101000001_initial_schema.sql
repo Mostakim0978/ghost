@@ -1,5 +1,6 @@
+-- Copyright (c) 2026 Mostakim. All Rights Reserved.
 -- ============================================================================
--- BILLMASTER PRO — Migration 0001: Initial Normalized PostgreSQL Schema
+-- Ghost — Migration 0001: Initial Normalized PostgreSQL Schema
 -- All monetary columns are BIGINT storing integer paisa (1 BDT = 100 paisa).
 -- Default billing timezone: Asia/Dhaka.
 -- ============================================================================

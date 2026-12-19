@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+
+import 'package:billmaster_pro/core/branding/app_brand.dart';
 import 'package:billmaster_pro/core/database/app_database.dart';
 import 'package:billmaster_pro/core/l10n/app_localizations.dart';
 import 'package:billmaster_pro/core/security/rbac.dart';
@@ -127,6 +130,22 @@ class MoreHubScreen extends ConsumerWidget {
             title: s.settings,
             subtitle: 'Dark/Light theme, English/Bengali & billing configuration',
             onTap: () => push(const SettingsScreen()),
+          ),
+          const SizedBox(height: 16),
+          const Center(
+            child: Column(
+              children: [
+                Text(
+                  '${AppBrand.appName} v${AppBrand.appVersion}',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                ),
+                SizedBox(height: 2),
+                Text(
+                  AppBrand.copyrightNotice,
+                  style: TextStyle(fontSize: 11, color: AppColors.slateText),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 24),
         ],
@@ -706,6 +725,42 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       child: const Text('Save Organization Settings'),
                     ),
                   ],
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 18),
+
+          const SectionHeader(title: 'About Ghost & Legal'),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: const [
+                  Text(
+                    '${AppBrand.appName} v${AppBrand.appVersion}',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800),
+                  ),
+                  SizedBox(height: 4),
+                  Text(
+                    AppBrand.tagline,
+                    style: TextStyle(fontSize: 12, color: AppColors.slateText),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    AppBrand.copyrightNotice,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.cyanAccent,
+                    ),
+                  ),
+                  SizedBox(height: 6),
+                  Text(
+                    'Proprietary software owned exclusively by Mostakim. Unauthorized copying, reverse engineering, modification, or redistribution is strictly prohibited.',
+                    style: TextStyle(fontSize: 11.5, color: AppColors.slateText),
+                  ),
                 ],
               ),
             ),

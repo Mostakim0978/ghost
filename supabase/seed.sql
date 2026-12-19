@@ -1,5 +1,6 @@
+-- Copyright (c) 2026 Mostakim. All Rights Reserved.
 -- ============================================================================
--- BILLMASTER PRO — Seed Data: System Roles & Granular Permissions Matrix
+-- Ghost — Seed Data: System Roles & Granular Permissions Matrix
 -- ============================================================================
 
 INSERT INTO public.permissions (code, module, description) VALUES

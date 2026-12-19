@@ -1,7 +1,10 @@
+// Copyright (c) 2026 Mostakim. All Rights Reserved.
+// Proprietary and confidential.
+
 import 'package:drift/drift.dart';
 
 // ============================================================================
-// BILLMASTER PRO — 23 Normalized Drift SQLite Tables
+// GHOST — 23 Normalized Drift SQLite Tables
 // Every monetary amount is stored as INTEGER paisa (1 BDT = 100 paisa).
 // Every primary key is a UUID string. Every org-owned table has organizationId.
 // ============================================================================

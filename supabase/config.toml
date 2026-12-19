@@ -1,4 +1,5 @@
-project_id = "billmaster-pro"
+# Copyright (c) 2026 Mostakim. All Rights Reserved.
+project_id = "ghost-billing"
 
 [api]
 enabled = true
@@ -17,7 +18,7 @@ port = 54323
 
 [auth]
 enabled = true
-site_url = "billmasterpro://auth-callback"
+site_url = "ghostbilling://auth-callback"
 enable_signup = true
 jwt_expiry = 3600
 enable_refresh_token_rotation = true

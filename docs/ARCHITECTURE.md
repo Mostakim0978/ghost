@@ -1,4 +1,4 @@
-# BILLMASTER PRO — System Architecture
+# Ghost — System Architecture
 
 ## 1. Layered Clean Architecture
 ```text
@@ -39,3 +39,7 @@ supabase/
 4. **Row Level Security & Defense-in-Depth**:
    - Every organization-owned table enforces `organization_id IN (SELECT auth_user_org_ids())` and `user_has_permission(organization_id, '<perm>')`.
    - Service-role keys are strictly confined to Supabase Edge Functions and never embedded in mobile binaries.
+
+
+---
+© 2026 Mostakim. All Rights Reserved.
