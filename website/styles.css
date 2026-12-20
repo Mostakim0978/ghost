@@ -801,19 +801,6 @@ img {
   .legal-article {
     padding: 24px;
   }
-
-  .guide-chapter {
-    padding: 22px 18px;
-  }
-
-  .guide-quick-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .guide-chapter-head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 /* ── Bengali A-to-Z User Guide Styles ───────────────────────────────────── */
@@ -1183,7 +1170,16 @@ img {
 @media (max-width: 720px) {
   .guide-subgrid,
   .guide-quick-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-chapter {
+    padding: 22px 18px;
+  }
+
+  .guide-chapter-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 
