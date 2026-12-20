@@ -801,4 +801,381 @@ img {
   .legal-article {
     padding: 24px;
   }
+
+  .guide-chapter {
+    padding: 22px 18px;
+  }
+
+  .guide-quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-chapter-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
+
+/* ── Bengali A-to-Z User Guide Styles ───────────────────────────────────── */
+.bn-page,
+.bn-section {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.bn-page h1,
+.bn-page h2,
+.bn-page h3,
+.bn-page h4,
+.bn-section h2,
+.bn-section h3,
+.bn-section h4 {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", "Space Grotesk", sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.guide-hero {
+  background: radial-gradient(circle at 82% 18%, rgba(6, 182, 212, 0.2), transparent 46%),
+    radial-gradient(circle at 12% 75%, rgba(29, 78, 216, 0.22), transparent 45%),
+    var(--bg-ink);
+  color: var(--text-light);
+  padding: 64px 0 52px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.guide-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 12px 0 14px;
+}
+
+.guide-hero-lead {
+  color: var(--text-light-muted);
+  font-size: 1.08rem;
+  max-width: 720px;
+  margin-bottom: 24px;
+  line-height: 1.75;
+}
+
+.guide-search-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-width: 660px;
+  margin-bottom: 24px;
+}
+
+.guide-search-input {
+  flex: 1 1 280px;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 38, 0.9);
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.guide-search-input::placeholder {
+  color: var(--text-light-muted);
+}
+
+.guide-search-input:focus {
+  outline: none;
+  border-color: var(--accent-cyan-bright);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+}
+
+.guide-search-count {
+  font-size: 0.9rem;
+  color: var(--accent-cyan-bright);
+  margin-bottom: 14px;
+  min-height: 1.4em;
+}
+
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.guide-toc a {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-dark);
+  color: var(--text-light);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.guide-toc a:hover {
+  background: rgba(6, 182, 212, 0.18);
+  border-color: rgba(6, 182, 212, 0.55);
+}
+
+.guide-main {
+  padding: 52px 0 84px;
+}
+
+.guide-chapters {
+  display: grid;
+  gap: 28px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.guide-chapter {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-soft);
+  scroll-margin-top: 86px;
+}
+
+.guide-chapter.is-hidden {
+  display: none;
+}
+
+.guide-chapter-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.guide-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0891b2, #1d4ed8);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.98rem;
+  flex-shrink: 0;
+}
+
+.guide-chapter h2 {
+  font-size: clamp(1.28rem, 2.2vw, 1.55rem);
+  color: var(--text-dark);
+}
+
+.guide-chapter p {
+  color: var(--text-dark-muted);
+  font-size: 1rem;
+  line-height: 1.78;
+}
+
+.guide-chapter p + p {
+  margin-top: 12px;
+}
+
+.guide-steps {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+  color: var(--text-dark);
+}
+
+.guide-steps li {
+  line-height: 1.75;
+  font-size: 0.99rem;
+}
+
+.guide-steps strong {
+  color: var(--text-dark);
+}
+
+.guide-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.guide-subcard {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.guide-subcard h3 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.guide-tip {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  color: #164e63;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.guide-warn {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.status-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.legend-green {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.legend-yellow {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.legend-red {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.guide-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 16px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 0.93rem;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.guide-table th {
+  background: var(--bg-ink);
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.guide-table tr:last-child td {
+  border-bottom: none;
+}
+
+.guide-table tbody tr:nth-child(even) {
+  background: var(--bg-paper);
+}
+
+.guide-empty {
+  display: none;
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  color: var(--text-dark-muted);
+}
+
+.guide-empty.visible {
+  display: block;
+}
+
+/* Home page Bengali quick-guide preview */
+.guide-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.guide-quick-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-quick-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(8, 145, 178, 0.12);
+  color: var(--accent-cyan);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.guide-quick-card h3 {
+  font-size: 1.08rem;
+  color: var(--text-dark);
+}
+
+.guide-quick-card p {
+  font-size: 0.93rem;
+  color: var(--text-dark-muted);
+  line-height: 1.68;
+}
+
+@media (max-width: 980px) {
+  .guide-quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .guide-subgrid,
+  .guide-quick-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
