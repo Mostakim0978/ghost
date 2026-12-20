@@ -257,25 +257,40 @@
             </div>
           </article>
 
-          <!-- iOS App Store Card -->
+          <!-- iOS IPA & App Store Card -->
           <article class="platform-card" id="ios-download-card">
             <div>
-              <span class="platform-status status-ios" id="ios-status-badge">TestFlight Beta Ready</span>
-              <h3>Ghost for iOS (App Store)</h3>
+              <span class="platform-status status-ios" id="ios-status-badge">IPA Available · App Store Soon</span>
+              <h3>Ghost for iOS (IPA &amp; App Store)</h3>
               <p>
-                Built for iPhone and iPad with Apple App Transport Security (HTTPS-only), Keychain session encryption, stripped Swift &amp; Dart symbols, and TestFlight distribution ahead of public App Store availability.
+                Built for iPhone and iPad with Apple App Transport Security (HTTPS-only), Keychain session encryption, and stripped Swift &amp; Dart symbols. Download the unsigned IPA today for AltStore / SideStore / Sideloadly testing ahead of the official Apple App Store release.
               </p>
               <ul class="meta-list">
-                <li><strong>Version:</strong> <span id="ios-version">v1.0.0</span> (iOS 14.0+ / iPadOS)</li>
-                <li><strong>Distribution:</strong> Apple TestFlight &amp; App Store Connect</li>
-                <li><strong>Backend Sync:</strong> Shared Supabase PostgreSQL &amp; Auth</li>
+                <li><strong>Version:</strong> <span id="ios-version">v1.0.0</span> (iOS 15.0+ / iPadOS)</li>
+                <li><strong>File Size:</strong> <span id="ios-size">10.9 MB</span> (Unsigned IPA · Sideload)</li>
+                <li><strong>App Store:</strong> Official Apple App Store launch coming soon</li>
               </ul>
             </div>
 
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-              <a class="btn btn-primary" href="#contact" id="ios-waitlist-trigger">
-                Join iOS TestFlight / App Store Alert
-              </a>
+            <div>
+              <div class="checksum-box" aria-label="iOS IPA SHA-256 Checksum">
+                <code id="ios-sha256">a9f0a9318d612f0111268c29976438c31f8d4e67ca79361934e7150832a01c4c</code>
+                <button type="button" class="copy-btn" id="copy-ios-sha256-btn">Copy SHA-256</button>
+              </div>
+              <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a
+                  class="btn btn-primary"
+                  id="ios-download-btn"
+                  href="https://github.com/Mostakim0978/ghost/releases/download/v1.0.0/Ghost-v1.0.0-unsigned.ipa"
+                  rel="noopener noreferrer"
+                  download
+                >
+                  Download Ghost IPA
+                </a>
+                <a class="btn btn-secondary" href="#contact" id="ios-waitlist-trigger">
+                  App Store Launch Alert
+                </a>
+              </div>
             </div>
           </article>
         </div>

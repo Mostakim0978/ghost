@@ -77,35 +77,44 @@
 
     if (ios) {
       const iosVerEl = document.getElementById("ios-version");
+      const iosSizeEl = document.getElementById("ios-size");
+      const iosShaEl = document.getElementById("ios-sha256");
+      const iosBtnEl = document.getElementById("ios-download-btn");
       const iosStatusEl = document.getElementById("ios-status-badge");
       if (iosVerEl && ios.version_name) iosVerEl.textContent = "v" + ios.version_name;
+      if (iosSizeEl && ios.file_size_mb) iosSizeEl.textContent = Number(ios.file_size_mb).toFixed(1) + " MB";
+      if (iosShaEl && ios.sha256_checksum) iosShaEl.textContent = ios.sha256_checksum;
+      if (iosBtnEl && ios.download_url) iosBtnEl.setAttribute("href", ios.download_url);
       if (iosStatusEl && ios.availability_status) {
         const map = {
           available: "Live on App Store",
           testflight: "TestFlight Beta Ready",
-          coming_soon: "App Store Review",
+          coming_soon: "IPA Available · App Store Soon",
         };
-        iosStatusEl.textContent = map[ios.availability_status] || "App Store";
+        iosStatusEl.textContent = map[ios.availability_status] || "IPA Available · App Store Soon";
       }
     }
   }
 
-  // 3. Copy SHA-256 Checksum Control
-  const copyBtn = document.getElementById("copy-sha256-btn");
-  const shaCode = document.getElementById("android-sha256");
-  if (copyBtn && shaCode) {
-    copyBtn.addEventListener("click", async () => {
+  // 3. Copy SHA-256 Checksum Controls (Android APK + iOS IPA)
+  function bindCopyChecksum(buttonId, codeId) {
+    const btn = document.getElementById(buttonId);
+    const code = document.getElementById(codeId);
+    if (!btn || !code) return;
+    btn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(shaCode.textContent.trim());
-        copyBtn.textContent = "Copied";
+        await navigator.clipboard.writeText(code.textContent.trim());
+        btn.textContent = "Copied";
         setTimeout(() => {
-          copyBtn.textContent = "Copy SHA-256";
+          btn.textContent = "Copy SHA-256";
         }, 2000);
       } catch (_) {
-        copyBtn.textContent = "Select & Copy";
+        btn.textContent = "Select & Copy";
       }
     });
   }
+  bindCopyChecksum("copy-sha256-btn", "android-sha256");
+  bindCopyChecksum("copy-ios-sha256-btn", "ios-sha256");
 
   // 4. Secure Contact & iOS App Store Waitlist Form -> Supabase submit_website_inquiry RPC
   const form = document.getElementById("ghost-contact-form");

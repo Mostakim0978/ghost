@@ -28,10 +28,12 @@ window.GHOST_CONFIG = Object.freeze({
     },
     ios: {
       version_name: "1.0.0",
-      availability_status: "testflight",
-      download_url: "#contact",
+      file_size_mb: 10.9,
+      availability_status: "coming_soon",
+      download_url: "https://github.com/Mostakim0978/ghost/releases/download/v1.0.0/Ghost-v1.0.0-unsigned.ipa",
+      sha256_checksum: "a9f0a9318d612f0111268c29976438c31f8d4e67ca79361934e7150832a01c4c",
       release_notes:
-        "Ghost for iOS is configured for Apple TestFlight & App Store Connect distribution.",
+        "Unsigned obfuscated iOS IPA (AltStore / SideStore / Sideloadly) ahead of official Apple App Store release.",
     },
   },
 });

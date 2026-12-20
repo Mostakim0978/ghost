@@ -138,12 +138,14 @@ WHERE NOT EXISTS (
 
 INSERT INTO public.app_releases (
     platform, version_name, version_code, release_channel,
-    availability_status, download_url, release_notes, is_latest
+    availability_status, download_url, sha256_checksum, file_size_mb, release_notes, is_latest
 )
 SELECT
-    'ios', '1.0.0', 1, 'testflight', 'testflight',
-    '#ios-waitlist',
-    'Ghost for iOS is in TestFlight distribution ahead of public App Store availability.',
+    'ios', '1.0.0', 1, 'testflight', 'coming_soon',
+    'https://github.com/Mostakim0978/ghost/releases/download/v1.0.0/Ghost-v1.0.0-unsigned.ipa',
+    'a9f0a9318d612f0111268c29976438c31f8d4e67ca79361934e7150832a01c4c',
+    10.90,
+    'Unsigned obfuscated iOS IPA (AltStore / SideStore / Sideloadly) ahead of official Apple App Store launch.',
     TRUE
 WHERE NOT EXISTS (
     SELECT 1 FROM public.app_releases WHERE platform = 'ios' AND version_name = '1.0.0'
