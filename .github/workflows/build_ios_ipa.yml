@@ -1,0 +1,88 @@
+name: Ghost iOS Unsigned IPA Build (Sideload / Pre-App Store)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "GitHub Release tag to attach the unsigned IPA to (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build_unsigned_ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Build obfuscated iOS release (no codesign)
+        run: |
+          flutter build ios --release --no-codesign \
+            --obfuscate --split-debug-info=build/symbols/ios \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+
+      - name: Package Runner.app into unsigned IPA
+        id: package_ipa
+        run: |
+          TAG="${{ inputs.release_tag }}"
+          if [ -z "${TAG}" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          IPA_NAME="Ghost-${TAG}-unsigned.ipa"
+          rm -rf build/ios/ipa_unsigned
+          mkdir -p build/ios/ipa_unsigned/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ios/ipa_unsigned/Payload/Runner.app
+          (cd build/ios/ipa_unsigned && zip -r -y "../${IPA_NAME}" Payload)
+          IPA_PATH="build/ios/${IPA_NAME}"
+          IPA_SHA=$(shasum -a 256 "${IPA_PATH}" | awk '{print $1}')
+          IPA_MB=$(python3 -c 'import os, sys; print(f"{os.path.getsize(sys.argv[1]) / 1_000_000:.1f}")' "${IPA_PATH}")
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "ipa_name=${IPA_NAME}" >> "$GITHUB_OUTPUT"
+          echo "ipa_path=${IPA_PATH}" >> "$GITHUB_OUTPUT"
+          echo "ipa_sha=${IPA_SHA}" >> "$GITHUB_OUTPUT"
+          echo "ipa_mb=${IPA_MB}" >> "$GITHUB_OUTPUT"
+          echo "Packaged ${IPA_NAME} (${IPA_MB} MB) — SHA-256: ${IPA_SHA}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-ios-unsigned-ipa
+          path: ${{ steps.package_ipa.outputs.ipa_path }}
+
+      - name: Attach unsigned IPA to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.package_ipa.outputs.tag }}
+          IPA_NAME: ${{ steps.package_ipa.outputs.ipa_name }}
+          IPA_PATH: ${{ steps.package_ipa.outputs.ipa_path }}
+          IPA_SHA: ${{ steps.package_ipa.outputs.ipa_sha }}
+          IPA_MB: ${{ steps.package_ipa.outputs.ipa_mb }}
+        run: |
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${IPA_PATH}" --clobber
+            EXISTING_NOTES=$(gh release view "${TAG}" --json body --jq '.body')
+            if ! echo "${EXISTING_NOTES}" | grep -q "${IPA_NAME}"; then
+              NEW_NOTES="${EXISTING_NOTES}
+
+          - **iOS IPA (Unsigned / Sideload)**: \`${IPA_NAME}\` (${IPA_MB} MB) — SHA-256: \`${IPA_SHA}\`"
+              gh release edit "${TAG}" --notes "${NEW_NOTES}"
+            fi
+          else
+            gh release create "${TAG}" "${IPA_PATH}" \
+              --title "Ghost ${TAG}" \
+              --notes "Ghost ${TAG} iOS unsigned IPA (${IPA_MB} MB) — SHA-256: \`${IPA_SHA}\`
+
+          © 2026 Mostakim. All Rights Reserved."
+          fi
