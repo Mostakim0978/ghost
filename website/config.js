@@ -21,7 +21,7 @@ window.GHOST_CONFIG = Object.freeze({
       version_name: "1.0.0",
       file_size_mb: 67.5,
       download_url: "https://github.com/Mostakim0978/ghost/releases/download/v1.0.0/Ghost-v1.0.0-release.apk",
-      sha256_checksum: "5d82083c5c2645f0132aed821965970efa7beb3d23ebfa8bffbd6c4db6d49f23",
+      sha256_checksum: "b5396fdff9229f14684f6a1d0f648d0f88bd8154de3339d85b3f9f21c92c551f",
       availability_status: "available",
       release_notes:
         "Production R8 & Dart-obfuscated Android release for BDT offline-first billing.",

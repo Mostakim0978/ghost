@@ -128,7 +128,7 @@ INSERT INTO public.app_releases (
 SELECT
     'android', '1.0.0', 1, 'production', 'available',
     'https://github.com/Mostakim0978/ghost/releases/download/v1.0.0/Ghost-v1.0.0-release.apk',
-    '5d82083c5c2645f0132aed821965970efa7beb3d23ebfa8bffbd6c4db6d49f23',
+    'b5396fdff9229f14684f6a1d0f648d0f88bd8154de3339d85b3f9f21c92c551f',
     67.50,
     'Initial production release of Ghost (BDT offline-first billing, R8 + Dart obfuscation).',
     TRUE
