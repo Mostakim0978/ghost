@@ -25,19 +25,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Inject public Supabase config (anon key ONLY — never service_role)
-        if: secrets.SUPABASE_URL != '' && secrets.SUPABASE_ANON_KEY != ''
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          python3 -c "
+          python3 -c '
           import os, pathlib
-          p = pathlib.Path('website/config.js')
+          url = os.environ.get("SUPABASE_URL", "").strip()
+          key = os.environ.get("SUPABASE_ANON_KEY", "").strip()
+          if not url or not key:
+              print("Supabase secrets not configured; deploying static website without live backend config.")
+              raise SystemExit(0)
+          p = pathlib.Path("website/config.js")
           txt = p.read_text()
-          txt = txt.replace('supabaseUrl: \"\"', f'supabaseUrl: \"{os.environ[\"SUPABASE_URL\"]}\"')
-          txt = txt.replace('supabaseAnonKey: \"\"', f'supabaseAnonKey: \"{os.environ[\"SUPABASE_ANON_KEY\"]}\"')
+          txt = txt.replace("supabaseUrl: \"\"", f"supabaseUrl: \"{url}\"")
+          txt = txt.replace("supabaseAnonKey: \"\"", f"supabaseAnonKey: \"{key}\"")
           p.write_text(txt)
-          "
+          print("Injected public Supabase config into website/config.js.")
+          '
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
